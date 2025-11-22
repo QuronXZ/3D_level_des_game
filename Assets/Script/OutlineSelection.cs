@@ -1,19 +1,14 @@
-using UnityEngine;
-using UnityEngine.EventSystems;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using Unity.VisualScripting;
 
 public class OutlineSelection : MonoBehaviour
-
 {
     private Transform highlight;
     private Transform selection;
     private RaycastHit raycastHit;
-    public Color highlightColor;
-    public float line_width;
 
     void Update()
     {
@@ -31,16 +26,16 @@ public class OutlineSelection : MonoBehaviour
             {
                 if (highlight.gameObject.GetComponent<Outline>() != null)
                 {
+                    Debug.Log("inside highlight");
                     highlight.gameObject.GetComponent<Outline>().enabled = true;
-                    //highlight.gameObject.GetComponent<Outline>().OutlineColor = highlightColor;//Color.magenta;
-                    //highlight.gameObject.GetComponent<Outline>().OutlineWidth = line_width;//7.0f;
                 }
                 else
                 {
+                    Debug.Log("inside highlight ELSE");
                     Outline outline = highlight.gameObject.AddComponent<Outline>();
                     outline.enabled = true;
-                    highlight.gameObject.GetComponent<Outline>().OutlineColor = highlightColor;//Color.magenta;
-                    highlight.gameObject.GetComponent<Outline>().OutlineWidth = line_width;//7.0f;
+                    highlight.gameObject.GetComponent<Outline>().OutlineColor = Color.magenta;
+                    highlight.gameObject.GetComponent<Outline>().OutlineWidth = 7.0f;
                 }
             }
             else
@@ -58,15 +53,23 @@ public class OutlineSelection : MonoBehaviour
                 {
                     selection.gameObject.GetComponent<Outline>().enabled = false;
                 }
+                Debug.Log("inside selection");
                 selection = raycastHit.transform;
                 selection.gameObject.GetComponent<Outline>().enabled = true;
                 highlight = null;
+
+
+                selection.SendMessage("OnObjectSelected", selection.name, SendMessageOptions.DontRequireReceiver);
+
             }
             else
             {
                 if (selection)
                 {
+                    Debug.Log("inside selection else");
                     selection.gameObject.GetComponent<Outline>().enabled = false;
+                    
+                    selection.SendMessage("OnObjectUnSelected", selection.name, SendMessageOptions.DontRequireReceiver);
                     selection = null;
                 }
             }

@@ -16,16 +16,16 @@ public class camera_tps : MonoBehaviour
 
 
 
-    private Transform highlight;
+/*    private Transform highlight;
     private Transform selection;
     //private RaycastHit raycastHit;
     public Color highlightColor;
-    public float line_width;
+    public float line_width;*/
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        //Cursor.visible = false;
+        Cursor.visible = true;
     }
 
     void Update()
@@ -49,7 +49,7 @@ public class camera_tps : MonoBehaviour
         }
 
         //if (!EventSystem.current.IsPointerOverGameObject() && Physics.Raycast(ray, out raycastHit)) //Make sure you have EventSystem in the hierarchy before using EventSystem
-        if ( Physics.Raycast(raye, out raycastHit)) //Make sure you have EventSystem in the hierarchy before using EventSystem
+   /*     if ( Physics.Raycast(raye, out raycastHit)) //Make sure you have EventSystem in the hierarchy before using EventSystem
 
             {
                 highlight = raycastHit.transform;
@@ -57,6 +57,7 @@ public class camera_tps : MonoBehaviour
             {
                 if (highlight.gameObject.GetComponent<Outline>() != null)
                 {
+                    
                     Debug.Log("Inside commentas");
                     highlight.gameObject.GetComponent<Outline>().enabled = true;
                     highlight.gameObject.GetComponent<Outline>().OutlineColor = highlightColor;//Color.magenta;
@@ -75,7 +76,7 @@ public class camera_tps : MonoBehaviour
             {
                 highlight = null;
             }
-        }
+        }*/
 
     }
 }

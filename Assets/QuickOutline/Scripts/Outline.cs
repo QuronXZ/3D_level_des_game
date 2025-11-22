@@ -57,10 +57,12 @@ public class Outline : MonoBehaviour {
   private Mode outlineMode;
 
   [SerializeField]
-  private Color outlineColor = Color.white;
+    public Color outlineColor = Color.white;
+    //private Color outlineColor = Color.white;
 
   [SerializeField, Range(0f, 10f)]
-  private float outlineWidth = 2f;
+    public float outlineWidth = 2f;
+    //private float outlineWidth = 2f;
 
   [Header("Optional")]
 
@@ -99,7 +101,7 @@ public class Outline : MonoBehaviour {
     needsUpdate = true;
   }
 
-  void OnEnable() {
+  public void OnEnable() {
     foreach (var renderer in renderers) {
 
       // Append outline shaders
@@ -137,7 +139,8 @@ public class Outline : MonoBehaviour {
     }
   }
 
-  void OnDisable() {
+
+  public void OnDisable() {
     foreach (var renderer in renderers) {
 
       // Remove outline shaders
